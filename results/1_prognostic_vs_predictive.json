@@ -1,0 +1,142 @@
+{
+ "simulated_patients_only": true,
+ "experiment": "1_prognostic_vs_predictive",
+ "settings": {
+  "n_large": 40000,
+  "n_small": 221,
+  "small_trials": 2000,
+  "cutoff": 0.56,
+  "assay": {
+   "cells": 300,
+   "gain": 1.0,
+   "gain_sd": 0.0,
+   "offset": 0.0,
+   "offset_sd": 0.0,
+   "bleed": 0.0,
+   "cell_noise": 0.0,
+   "section_sd": 0.0
+  }
+ },
+ "worlds": {
+  "marker means nothing": {
+   "truth": {
+    "hr_negative": 0.75,
+    "hr_positive": 0.75,
+    "hr_marker_control": 1.0,
+    "boundary": 0.56,
+    "prevalence": 0.66,
+    "width": 0.0,
+    "control_median": 4.2,
+    "score_spread": 0.35,
+    "cell_spread": 0.3
+   },
+   "large_trial": {
+    "hr_positive": 0.7572833009085136,
+    "hr_negative": 0.7286675189588518,
+    "hr_marker_control": 0.9765759235217649,
+    "ratio_of_hr": 1.039271384005903,
+    "z": 1.686703853136691,
+    "median_months": {
+     "drug, positive": 5.559540575316224,
+     "drug, negative": 5.736519821080055,
+     "control, positive": 4.164664382191383,
+     "control, negative": 4.205406395820956
+    }
+   },
+   "small_trials_significant": {
+    "positive vs negative, drug arm only": 0.0465,
+    "treatment-by-marker interaction": 0.058
+   }
+  },
+  "prognostic only": {
+   "truth": {
+    "hr_negative": 0.75,
+    "hr_positive": 0.75,
+    "hr_marker_control": 0.5,
+    "boundary": 0.56,
+    "prevalence": 0.66,
+    "width": 0.0,
+    "control_median": 4.2,
+    "score_spread": 0.35,
+    "cell_spread": 0.3
+   },
+   "large_trial": {
+    "hr_positive": 0.7439115890316281,
+    "hr_negative": 0.7502200468226751,
+    "hr_marker_control": 0.5179908775081556,
+    "ratio_of_hr": 0.9915911900544853,
+    "z": -0.35247465926526195,
+    "median_months": {
+     "drug, positive": 11.13626216189153,
+     "drug, negative": 5.649027443813853,
+     "control, positive": 8.198763274760307,
+     "control, negative": 4.338065798362372
+    }
+   },
+   "small_trials_significant": {
+    "positive vs negative, drug arm only": 0.808,
+    "treatment-by-marker interaction": 0.043
+   }
+  },
+  "predictive only": {
+   "truth": {
+    "hr_negative": 1.0,
+    "hr_positive": 0.55,
+    "hr_marker_control": 1.0,
+    "boundary": 0.56,
+    "prevalence": 0.66,
+    "width": 0.0,
+    "control_median": 4.2,
+    "score_spread": 0.35,
+    "cell_spread": 0.3
+   },
+   "large_trial": {
+    "hr_positive": 0.5524983203936534,
+    "hr_negative": 0.9814020882184091,
+    "hr_marker_control": 1.0258109828994952,
+    "ratio_of_hr": 0.562968356218431,
+    "z": -25.12740496573836,
+    "median_months": {
+     "drug, positive": 7.485415832342406,
+     "drug, negative": 4.323880129587301,
+     "control, positive": 4.219341005860743,
+     "control, negative": 4.340051652550956
+    }
+   },
+   "small_trials_significant": {
+    "positive vs negative, drug arm only": 0.7335,
+    "treatment-by-marker interaction": 0.4675
+   }
+  },
+  "both": {
+   "truth": {
+    "hr_negative": 1.0,
+    "hr_positive": 0.55,
+    "hr_marker_control": 0.6,
+    "boundary": 0.56,
+    "prevalence": 0.66,
+    "width": 0.0,
+    "control_median": 4.2,
+    "score_spread": 0.35,
+    "cell_spread": 0.3
+   },
+   "large_trial": {
+    "hr_positive": 0.5536654478827145,
+    "hr_negative": 0.972214784198271,
+    "hr_marker_control": 0.614161480497607,
+    "ratio_of_hr": 0.5694888175757277,
+    "z": -23.707734832712273,
+    "median_months": {
+     "drug, positive": 12.479271892293212,
+     "drug, negative": 4.333441595892851,
+     "control, positive": 6.950282223517239,
+     "control, negative": 4.282507192730402
+    }
+   },
+   "small_trials_significant": {
+    "positive vs negative, drug arm only": 0.997,
+    "treatment-by-marker interaction": 0.4395
+   }
+  }
+ }
+}

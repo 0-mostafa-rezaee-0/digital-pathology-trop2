@@ -1,0 +1,135 @@
+{
+ "simulated_patients_only": true,
+ "experiment": "5_prevalence",
+ "settings": {
+  "truth": {
+   "hr_negative": 1.0,
+   "hr_positive": 0.55,
+   "hr_marker_control": 1.0,
+   "boundary": 0.56,
+   "prevalence": 0.66,
+   "width": 0.0,
+   "control_median": 4.2,
+   "score_spread": 0.35,
+   "cell_spread": 0.3
+  },
+  "assay": {
+   "cells": 300,
+   "gain": 1.0,
+   "gain_sd": 0.15,
+   "offset": 0.0,
+   "offset_sd": 0.015,
+   "bleed": 0.03,
+   "cell_noise": 0.02,
+   "section_sd": 0.12
+  },
+  "n": 600000,
+  "note": "events for 80% power, two-sided alpha 0.05, 1:1"
+ },
+ "rows": [
+  {
+   "truly_positive": 0.1,
+   "called_positive": 0.117575,
+   "sensitivity": 0.826820839978735,
+   "specificity": 0.9615103888790089,
+   "called_positive_who_truly_are": 0.7054787724147709,
+   "called_positive_who_truly_are_formula": 0.705478772414771,
+   "hr_everyone": 0.9335947792144196,
+   "hr_called_positive": 0.6511984703091604,
+   "hr_called_negative": 0.9842045910124199,
+   "events_everyone": 6650,
+   "events_positives_only": 171
+  },
+  {
+   "truly_positive": 0.2,
+   "called_positive": 0.21891333333333332,
+   "sensitivity": 0.8505374011148571,
+   "specificity": 0.9387230196349581,
+   "called_positive_who_truly_are": 0.7759920211956025,
+   "called_positive_who_truly_are_formula": 0.7759920211956025,
+   "hr_everyone": 0.8776794458707293,
+   "hr_called_positive": 0.6229797563581397,
+   "hr_called_negative": 0.9739867818101472,
+   "events_everyone": 1845,
+   "events_positives_only": 141
+  },
+  {
+   "truly_positive": 0.3,
+   "called_positive": 0.31739500000000004,
+   "sensitivity": 0.8689885755860773,
+   "specificity": 0.919101696166421,
+   "called_positive_who_truly_are": 0.8216050452380576,
+   "called_positive_who_truly_are_formula": 0.8216050452380577,
+   "hr_everyone": 0.824245365703452,
+   "hr_called_positive": 0.60876370947187,
+   "hr_called_negative": 0.9588879692465188,
+   "events_everyone": 841,
+   "events_positives_only": 128
+  },
+  {
+   "truly_positive": 0.44,
+   "called_positive": 0.45056333333333326,
+   "sensitivity": 0.8895618502941096,
+   "specificity": 0.8936112011370022,
+   "called_positive_who_truly_are": 0.8676434685467822,
+   "called_positive_who_truly_are_formula": 0.8676434685467822,
+   "hr_everyone": 0.7552856067764633,
+   "hr_called_positive": 0.5901262090860244,
+   "hr_called_negative": 0.937244396010433,
+   "events_everyone": 399,
+   "events_positives_only": 113
+  },
+  {
+   "truly_positive": 0.55,
+   "called_positive": 0.5540283333333332,
+   "sensitivity": 0.9056253807383519,
+   "specificity": 0.8755596206614356,
+   "called_positive_who_truly_are": 0.8989070956058205,
+   "called_positive_who_truly_are_formula": 0.8989070956058205,
+   "hr_everyone": 0.7098470476277224,
+   "hr_called_positive": 0.5802379039027438,
+   "hr_called_negative": 0.9261314170092736,
+   "events_everyone": 268,
+   "events_positives_only": 106
+  },
+  {
+   "truly_positive": 0.66,
+   "called_positive": 0.6580266666666666,
+   "sensitivity": 0.9238119064586399,
+   "specificity": 0.8568302640467589,
+   "called_positive_who_truly_are": 0.9259224550170206,
+   "called_positive_who_truly_are_formula": 0.9259224550170205,
+   "hr_everyone": 0.6691601402792304,
+   "hr_called_positive": 0.5742265410366864,
+   "hr_called_negative": 0.9125349627407906,
+   "events_everyone": 195,
+   "events_positives_only": 103
+  },
+  {
+   "truly_positive": 0.8,
+   "called_positive": 0.7921016666666666,
+   "sensitivity": 0.9467067476335506,
+   "specificity": 0.8286511923369471,
+   "called_positive_who_truly_are": 0.9568658063674486,
+   "called_positive_who_truly_are_formula": 0.9568658063674486,
+   "hr_everyone": 0.6163787004723131,
+   "hr_called_positive": 0.5657654190561702,
+   "hr_called_negative": 0.8668021839694202,
+   "events_everyone": 135,
+   "events_positives_only": 97
+  },
+  {
+   "truly_positive": 0.9,
+   "called_positive": 0.8907433333333334,
+   "sensitivity": 0.9674294421845289,
+   "specificity": 0.8005708467560212,
+   "called_positive_who_truly_are": 0.9776441399131063,
+   "called_positive_who_truly_are_formula": 0.9776441399131063,
+   "hr_everyone": 0.582093187606829,
+   "hr_called_positive": 0.5563724754107121,
+   "hr_called_negative": 0.8511738172676001,
+   "events_everyone": 108,
+   "events_positives_only": 92
+  }
+ ]
+}

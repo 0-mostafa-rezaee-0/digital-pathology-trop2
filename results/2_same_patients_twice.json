@@ -1,0 +1,761 @@
+{
+ "simulated_patients_only": true,
+ "experiment": "2_same_patients_twice",
+ "settings": {
+  "design": {
+   "n": 221,
+   "accrual": 12.0,
+   "follow_up": 12.0,
+   "dropout_per_month": 0.01
+  },
+  "trials": 2000,
+  "wide_trials": 1000,
+  "adjusted_trials": 400,
+  "permutations": 99,
+  "allowed_prevalence": [
+   0.2,
+   0.8
+  ],
+  "assay": {
+   "cells": 300,
+   "gain": 1.0,
+   "gain_sd": 0.0,
+   "offset": 0.0,
+   "offset_sd": 0.0,
+   "bleed": 0.0,
+   "cell_noise": 0.0,
+   "section_sd": 0.0
+  }
+ },
+ "worlds": {
+  "marker means nothing": {
+   "truth": {
+    "hr_negative": 0.75,
+    "hr_positive": 0.75,
+    "hr_marker_control": 1.0,
+    "boundary": 0.56,
+    "prevalence": 0.66,
+    "width": 0.0,
+    "control_median": 4.2,
+    "score_spread": 0.35,
+    "cell_spread": 0.3
+   },
+   "search over cut-offs, Q75 only": {
+    "p_below_0.05": {
+     "same patients": 0.3195,
+     "new patients": 0.044,
+     "cut-off fixed in advance": 0.052
+    },
+    "p_at_or_below_0.0098": {
+     "same patients": 0.087,
+     "new patients": 0.008,
+     "cut-off fixed in advance": 0.011
+    },
+    "found_low_is_better": 0.5005,
+    "when_low_is_better": {
+     "ratio_of_hr_same_patients": [
+      0.39523273363556904,
+      0.5884947262252109,
+      0.7563122581307066
+     ],
+     "ratio_of_hr_new_patients": [
+      0.5962621712846842,
+      1.0174734493905422,
+      1.7780661545557983
+     ],
+     "hr_positive_same_patients": [
+      0.37835032902702037,
+      0.5764993705191496,
+      0.7984370758502418
+     ],
+     "hr_positive_new_patients": [
+      0.506073525286873,
+      0.7480006756820748,
+      1.1236124964609362
+     ],
+     "hr_negative_same_patients": [
+      0.7112693742270952,
+      0.977342595030391,
+      1.4680617274294676
+     ],
+     "hr_negative_new_patients": [
+      0.514965092321257,
+      0.7421420346600636,
+      1.0560310354468323
+     ]
+    },
+    "chosen_cutoff": [
+     0.452,
+     0.521,
+     0.594
+    ]
+   },
+   "search over cut-offs and 19 quantiles": {
+    "p_below_0.05": {
+     "same patients": 0.477,
+     "new patients": 0.042,
+     "cut-off fixed in advance": 0.045
+    },
+    "p_at_or_below_0.0098": {
+     "same patients": 0.16,
+     "new patients": 0.006,
+     "cut-off fixed in advance": 0.007
+    },
+    "found_low_is_better": 0.534,
+    "when_low_is_better": {
+     "ratio_of_hr_same_patients": [
+      0.3589603836118886,
+      0.5298968107949122,
+      0.6785331571378883
+     ],
+     "ratio_of_hr_new_patients": [
+      0.5850506264587284,
+      1.0251466769040378,
+      1.7732195859730215
+     ],
+     "hr_positive_same_patients": [
+      0.35869294854380784,
+      0.5498694182077983,
+      0.7764526926286076
+     ],
+     "hr_positive_new_patients": [
+      0.5108518864423867,
+      0.7506659605178356,
+      1.1132017409312083
+     ],
+     "hr_negative_same_patients": [
+      0.7542793290826612,
+      1.0121484347075533,
+      1.5614030374651788
+     ],
+     "hr_negative_new_patients": [
+      0.5075758300136279,
+      0.7442893627287983,
+      1.0661392228038742
+     ]
+    },
+    "chosen_cutoff": [
+     0.328,
+     0.468,
+     0.62705
+    ]
+   },
+   "search-adjusted p below 0.05": 0.0375,
+   "histogram": {
+    "bins": [
+     -1.6,
+     -1.52,
+     -1.44,
+     -1.36,
+     -1.28,
+     -1.2,
+     -1.12,
+     -1.04,
+     -0.96,
+     -0.88,
+     -0.8,
+     -0.72,
+     -0.64,
+     -0.56,
+     -0.48,
+     -0.4,
+     -0.32,
+     -0.24,
+     -0.16,
+     -0.08,
+     0.0,
+     0.08,
+     0.16,
+     0.24,
+     0.32,
+     0.4,
+     0.48,
+     0.56,
+     0.64,
+     0.72,
+     0.8,
+     0.88,
+     0.96,
+     1.04,
+     1.12,
+     1.2,
+     1.28,
+     1.36,
+     1.44,
+     1.52,
+     1.6
+    ],
+    "log_ratio_same_patients": [
+     0,
+     1,
+     0,
+     2,
+     1,
+     8,
+     16,
+     11,
+     28,
+     58,
+     70,
+     130,
+     126,
+     159,
+     158,
+     140,
+     81,
+     12,
+     0,
+     0,
+     0,
+     0,
+     12,
+     60,
+     127,
+     158,
+     177,
+     151,
+     125,
+     73,
+     42,
+     33,
+     19,
+     11,
+     6,
+     3,
+     1,
+     0,
+     0,
+     1
+    ],
+    "log_ratio_new_patients": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     2,
+     2,
+     4,
+     12,
+     12,
+     37,
+     39,
+     88,
+     105,
+     140,
+     176,
+     175,
+     176,
+     209,
+     164,
+     169,
+     159,
+     116,
+     66,
+     56,
+     38,
+     22,
+     17,
+     7,
+     2,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "predictive, sharp boundary": {
+   "truth": {
+    "hr_negative": 1.0,
+    "hr_positive": 0.55,
+    "hr_marker_control": 1.0,
+    "boundary": 0.56,
+    "prevalence": 0.66,
+    "width": 0.0,
+    "control_median": 4.2,
+    "score_spread": 0.35,
+    "cell_spread": 0.3
+   },
+   "search over cut-offs, Q75 only": {
+    "p_below_0.05": {
+     "same patients": 0.756,
+     "new patients": 0.3365,
+     "cut-off fixed in advance": 0.4795
+    },
+    "p_at_or_below_0.0098": {
+     "same patients": 0.484,
+     "new patients": 0.1495,
+     "cut-off fixed in advance": 0.2425
+    },
+    "found_low_is_better": 0.9355,
+    "when_low_is_better": {
+     "ratio_of_hr_same_patients": [
+      0.2722821743568313,
+      0.43506845590130305,
+      0.6457091681577172
+     ],
+     "ratio_of_hr_new_patients": [
+      0.3522841758351886,
+      0.6188848837465669,
+      1.0901827456461284
+     ],
+     "hr_positive_same_patients": [
+      0.3169664742502495,
+      0.48969404691914903,
+      0.6694193210814988
+     ],
+     "hr_positive_new_patients": [
+      0.3959664220406489,
+      0.5606335514726501,
+      0.7651964839010374
+     ],
+     "hr_negative_same_patients": [
+      0.7536159552708576,
+      1.0990899919513002,
+      1.752704943963285
+     ],
+     "hr_negative_new_patients": [
+      0.5849391247972271,
+      0.8923156161337195,
+      1.4651769938582988
+     ]
+    },
+    "chosen_cutoff": [
+     0.461,
+     0.554,
+     0.58905
+    ]
+   },
+   "search over cut-offs and 19 quantiles": {
+    "p_below_0.05": {
+     "same patients": 0.865,
+     "new patients": 0.307,
+     "cut-off fixed in advance": 0.471
+    },
+    "p_at_or_below_0.0098": {
+     "same patients": 0.603,
+     "new patients": 0.149,
+     "cut-off fixed in advance": 0.248
+    },
+    "found_low_is_better": 0.941,
+    "when_low_is_better": {
+     "ratio_of_hr_same_patients": [
+      0.24921081272366338,
+      0.4063892446895121,
+      0.5838122890688769
+     ],
+     "ratio_of_hr_new_patients": [
+      0.35951990835915604,
+      0.6305206785183557,
+      1.0747962682181587
+     ],
+     "hr_positive_same_patients": [
+      0.3064982651777147,
+      0.470712303456372,
+      0.6407561232065064
+     ],
+     "hr_positive_new_patients": [
+      0.3887976855734197,
+      0.5573678509454109,
+      0.7696041770440593
+     ],
+     "hr_negative_same_patients": [
+      0.7641760646084743,
+      1.1527911434225544,
+      1.8103096058739052
+     ],
+     "hr_negative_new_patients": [
+      0.5747734145166002,
+      0.877418763106812,
+      1.385532826931374
+     ]
+    },
+    "chosen_cutoff": [
+     0.34795,
+     0.49,
+     0.63
+    ]
+   },
+   "search-adjusted p below 0.05": 0.305,
+   "histogram": {
+    "bins": [
+     -1.6,
+     -1.52,
+     -1.44,
+     -1.36,
+     -1.28,
+     -1.2,
+     -1.12,
+     -1.04,
+     -0.96,
+     -0.88,
+     -0.8,
+     -0.72,
+     -0.64,
+     -0.56,
+     -0.48,
+     -0.4,
+     -0.32,
+     -0.24,
+     -0.16,
+     -0.08,
+     0.0,
+     0.08,
+     0.16,
+     0.24,
+     0.32,
+     0.4,
+     0.48,
+     0.56,
+     0.64,
+     0.72,
+     0.8,
+     0.88,
+     0.96,
+     1.04,
+     1.12,
+     1.2,
+     1.28,
+     1.36,
+     1.44,
+     1.52,
+     1.6
+    ],
+    "log_ratio_same_patients": [
+     18,
+     18,
+     23,
+     55,
+     82,
+     84,
+     145,
+     173,
+     205,
+     234,
+     197,
+     196,
+     170,
+     133,
+     77,
+     53,
+     6,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     13,
+     18,
+     33,
+     17,
+     9,
+     16,
+     7,
+     12,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "log_ratio_new_patients": [
+     4,
+     5,
+     3,
+     11,
+     12,
+     32,
+     30,
+     57,
+     73,
+     116,
+     134,
+     146,
+     185,
+     179,
+     191,
+     193,
+     163,
+     134,
+     107,
+     67,
+     50,
+     49,
+     31,
+     11,
+     8,
+     2,
+     3,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "predictive, gradual": {
+   "truth": {
+    "hr_negative": 1.0,
+    "hr_positive": 0.55,
+    "hr_marker_control": 1.0,
+    "boundary": 0.56,
+    "prevalence": 0.66,
+    "width": 1.5,
+    "control_median": 4.2,
+    "score_spread": 0.35,
+    "cell_spread": 0.3
+   },
+   "search over cut-offs, Q75 only": {
+    "p_below_0.05": {
+     "same patients": 0.4185,
+     "new patients": 0.099,
+     "cut-off fixed in advance": 0.1005
+    },
+    "p_at_or_below_0.0098": {
+     "same patients": 0.16,
+     "new patients": 0.023,
+     "cut-off fixed in advance": 0.029
+    },
+    "found_low_is_better": 0.7875,
+    "when_low_is_better": {
+     "ratio_of_hr_same_patients": [
+      0.3397190080982743,
+      0.5387435671278323,
+      0.7224250611964983
+     ],
+     "ratio_of_hr_new_patients": [
+      0.47206987561982816,
+      0.8157147669151213,
+      1.3702959039615483
+     ],
+     "hr_positive_same_patients": [
+      0.33752570888637834,
+      0.5247465590177635,
+      0.7315803168173152
+     ],
+     "hr_positive_new_patients": [
+      0.42505200507317864,
+      0.6395801058169631,
+      0.9074361049587206
+     ],
+     "hr_negative_same_patients": [
+      0.6872552234286944,
+      0.9589001581582389,
+      1.5301592975884168
+     ],
+     "hr_negative_new_patients": [
+      0.5405620605205473,
+      0.7764089204324718,
+      1.155749471965019
+     ]
+    },
+    "chosen_cutoff": [
+     0.452,
+     0.526,
+     0.593
+    ]
+   },
+   "search over cut-offs and 19 quantiles": {
+    "p_below_0.05": {
+     "same patients": 0.606,
+     "new patients": 0.075,
+     "cut-off fixed in advance": 0.112
+    },
+    "p_at_or_below_0.0098": {
+     "same patients": 0.265,
+     "new patients": 0.014,
+     "cut-off fixed in advance": 0.039
+    },
+    "found_low_is_better": 0.761,
+    "when_low_is_better": {
+     "ratio_of_hr_same_patients": [
+      0.2994772963365537,
+      0.47866782686104037,
+      0.6539909231634823
+     ],
+     "ratio_of_hr_new_patients": [
+      0.49068921313876435,
+      0.8463815380539407,
+      1.3824566122511397
+     ],
+     "hr_positive_same_patients": [
+      0.29394413348697124,
+      0.49651913438236095,
+      0.7050091201916252
+     ],
+     "hr_positive_new_patients": [
+      0.4442946517831729,
+      0.6402653440526529,
+      0.9089826891183694
+     ],
+     "hr_negative_same_patients": [
+      0.7086515099473387,
+      1.0085724472867121,
+      1.6856924810945042
+     ],
+     "hr_negative_new_patients": [
+      0.5425219036272404,
+      0.7572138512342984,
+      1.1565924708244515
+     ]
+    },
+    "chosen_cutoff": [
+     0.32095,
+     0.472,
+     0.628
+    ]
+   },
+   "search-adjusted p below 0.05": 0.0925,
+   "histogram": {
+    "bins": [
+     -1.6,
+     -1.52,
+     -1.44,
+     -1.36,
+     -1.28,
+     -1.2,
+     -1.12,
+     -1.04,
+     -0.96,
+     -0.88,
+     -0.8,
+     -0.72,
+     -0.64,
+     -0.56,
+     -0.48,
+     -0.4,
+     -0.32,
+     -0.24,
+     -0.16,
+     -0.08,
+     0.0,
+     0.08,
+     0.16,
+     0.24,
+     0.32,
+     0.4,
+     0.48,
+     0.56,
+     0.64,
+     0.72,
+     0.8,
+     0.88,
+     0.96,
+     1.04,
+     1.12,
+     1.2,
+     1.28,
+     1.36,
+     1.44,
+     1.52,
+     1.6
+    ],
+    "log_ratio_same_patients": [
+     1,
+     0,
+     4,
+     8,
+     15,
+     30,
+     48,
+     64,
+     81,
+     121,
+     176,
+     180,
+     221,
+     223,
+     184,
+     143,
+     58,
+     17,
+     1,
+     0,
+     0,
+     0,
+     6,
+     40,
+     77,
+     83,
+     77,
+     51,
+     45,
+     18,
+     14,
+     5,
+     4,
+     3,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "log_ratio_new_patients": [
+     0,
+     0,
+     1,
+     1,
+     4,
+     2,
+     4,
+     8,
+     18,
+     33,
+     48,
+     59,
+     101,
+     120,
+     146,
+     193,
+     161,
+     216,
+     186,
+     155,
+     151,
+     122,
+     93,
+     75,
+     41,
+     30,
+     16,
+     7,
+     5,
+     1,
+     1,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

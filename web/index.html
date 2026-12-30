@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TROP2 biomarker lab (simulated patients)</title>
+  <meta name="description" content="Set the truth, pick a cut-off, and see whether it holds in new simulated patients.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="banner"><strong>Every patient here is simulated.</strong>
+    A teaching demo, not a medical device and not evidence about any drug.</p>
+  <main>
+    <header>
+      <h1>TROP2 biomarker lab</h1>
+      <p>A computer reads a stained tumor and returns a score. Someone picks a cut-off, and the score
+        becomes a test that decides who gets a drug. Set what is really true, pick the cut-off
+        yourself, then try it on new patients.</p>
+    </header>
+
+    <section aria-labelledby="h1">
+      <h2 id="h1">1. Set the truth</h2>
+      <p>In a real trial nobody knows this part. Choose a world, or let the computer hide one.</p>
+      <div id="worlds" class="buttons" role="group" aria-label="Choose a world"></div>
+      <p id="worldText" class="lead" aria-live="polite"></p>
+      <div id="truthControls" class="controls"></div>
+      <details>
+        <summary>Make the lab less than perfect</summary>
+        <div id="assayControls" class="controls"></div>
+      </details>
+    </section>
+
+    <section aria-labelledby="h2">
+      <h2 id="h2">2. From cells to one score</h2>
+      <p>TROP2 stains brown. For each tumor cell, the <strong>normalized membrane ratio (NMR)</strong>
+        is membrane stain divided by membrane plus cytoplasm stain. The patient's score is the
+        ratio that 75% of the cells do not exceed. <strong>Low is positive.</strong></p>
+      <div class="row">
+        <button id="previous" type="button">Previous patient</button>
+        <button id="next" type="button">Next patient</button>
+        <p id="patientText" class="lead" aria-live="polite"></p>
+      </div>
+      <figure>
+        <figcaption>24 of this simulated patient's cells, with their ratios (a drawing, not
+          tissue)</figcaption>
+        <div id="cells"></div>
+      </figure>
+      <figure>
+        <figcaption>All 150 cells of this simulated patient</figcaption>
+        <div id="patientChart"></div>
+        <p class="legend"><span><i class="s1"></i>At or below the cut-off</span>
+          <span><i class="s0"></i>Above it</span></p>
+      </figure>
+    </section>
+
+    <section aria-labelledby="h3">
+      <h2 id="h3">3. Pick a cut-off on trial A</h2>
+      <p>Trial A has patients on the drug and on a control treatment, half and half. Move the
+        cut-off, or let the computer search for the one that looks best.</p>
+      <div class="controls">
+        <label for="cutoff">Positive if the score is at or below
+          <output id="cutoffValue" for="cutoff"></output>
+          <input id="cutoff" type="range" min="0.35" max="0.75" step="0.001"></label>
+      </div>
+      <div class="buttons">
+        <button id="search" type="button">Find the best-looking cut-off</button>
+        <button id="published" type="button">Use the published 0.56</button>
+        <button id="newTrial" type="button">Draw another trial A</button>
+      </div>
+      <figure>
+        <figcaption>Patient scores in trial A (simulated patients)</figcaption>
+        <div id="scoreChart"></div>
+        <p class="legend"><span><i class="s1"></i>Called positive</span>
+          <span><i class="s0"></i>Called negative</span></p>
+      </figure>
+      <figure>
+        <figcaption>How strongly each cut-off seems to pick out patients who benefit, in trial A
+          (simulated patients). Height is the size of the interaction z-score.</figcaption>
+        <div id="scanChart"></div>
+      </figure>
+      <div id="trialA"></div>
+    </section>
+
+    <section aria-labelledby="h4">
+      <h2 id="h4">4. Lock it, then test it on new patients</h2>
+      <p>Locking means the number can no longer change. Trial B draws new patients from the same
+        world.</p>
+      <div class="buttons">
+        <button id="lock" type="button" class="primary">Lock the cut-off and run trial B</button>
+        <button id="many" type="button" disabled>Run 200 more trials</button>
+        <button id="unlock" type="button" disabled>Start again</button>
+      </div>
+      <p id="verdict" class="verdict" role="status"></p>
+      <div id="trialB"></div>
+      <figure id="manyFigure" hidden>
+        <figcaption>The same locked cut-off in 200 new trials (simulated patients). Each trial gives
+          one ratio of hazard ratios: below 1, the drug helps positives more than
+          negatives.</figcaption>
+        <div id="manyChart"></div>
+        <p id="manyText"></p>
+      </figure>
+      <button id="reveal" type="button" hidden>Reveal the hidden truth</button>
+    </section>
+
+    <section aria-labelledby="h5">
+      <h2 id="h5">5. How many patients would you need?</h2>
+      <p>For an 80% chance of finding a true effect, at the usual 5% error level, with half the
+        patients on each arm.</p>
+      <div class="controls">
+        <label for="sizeHr">True hazard ratio in positives <output id="sizeHrValue"></output>
+          <input id="sizeHr" type="range" min="0.4" max="0.85" step="0.01" value="0.55"></label>
+        <label for="sizeShare">Share of patients who are positive <output id="sizeShareValue"></output>
+          <input id="sizeShare" type="range" min="0.1" max="0.9" step="0.01" value="0.66"></label>
+      </div>
+      <dl id="sizes" class="tiles"></dl>
+      <p>These count events (tumor growth or death), not patients. The drug is assumed to do nothing
+        in negatives, and events are assumed to split like patients.</p>
+    </section>
+
+    <footer>
+      <p>The score and the 0.56 rule follow Garassino et al., <em>Nature Medicine</em> 2026
+        (<a href="https://doi.org/10.1038/s41591-026-04716-9">doi 10.1038/s41591-026-04716-9</a>).
+        Their code and patient data are not public. How scores and cells are spread here is this
+        project's own assumption. Everything runs in your browser and nothing is sent anywhere.</p>
+    </footer>
+  </main>
+  <div id="tip" role="tooltip" hidden></div>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

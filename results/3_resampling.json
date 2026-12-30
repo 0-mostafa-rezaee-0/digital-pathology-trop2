@@ -1,0 +1,90 @@
+{
+ "simulated_patients_only": true,
+ "experiment": "3_resampling",
+ "settings": {
+  "trials_per_row": 300,
+  "bootstrap_repeats": 200,
+  "tolerance": 0.01,
+  "cross_validation": "20 x 5-fold, median z",
+  "design": {
+   "n": 221,
+   "accrual": 12.0,
+   "follow_up": 12.0,
+   "dropout_per_month": 0.01
+  }
+ },
+ "worlds": {
+  "marker means nothing": {
+   "any trial": {
+    "trials": 300,
+    "share of resamples choosing within 0.01 of the same cut-off": [
+     0.15,
+     0.32,
+     0.565
+    ],
+    "size of interaction z, same patients (median)": 1.6390097400307122,
+    "interaction z, cross-validated (median)": -0.05022796198500262,
+    "cross-validated z below -1.96": 0.01
+   },
+   "only trials with p <= 0.0098 and low is better": {
+    "trials": 300,
+    "share of resamples choosing within 0.01 of the same cut-off": [
+     0.29,
+     0.52,
+     0.805
+    ],
+    "size of interaction z, same patients (median)": 2.86483601191735,
+    "interaction z, cross-validated (median)": -2.2513574390142717,
+    "cross-validated z below -1.96": 0.6766666666666666
+   }
+  },
+  "predictive, sharp boundary": {
+   "any trial": {
+    "trials": 300,
+    "share of resamples choosing within 0.01 of the same cut-off": [
+     0.20475,
+     0.4025,
+     0.75
+    ],
+    "size of interaction z, same patients (median)": 2.49142585029686,
+    "interaction z, cross-validated (median)": -1.438147178881975,
+    "cross-validated z below -1.96": 0.31333333333333335
+   },
+   "only trials with p <= 0.0098 and low is better": {
+    "trials": 300,
+    "share of resamples choosing within 0.01 of the same cut-off": [
+     0.25,
+     0.485,
+     0.7810000000000002
+    ],
+    "size of interaction z, same patients (median)": 3.121860991425777,
+    "interaction z, cross-validated (median)": -2.2817499999011153,
+    "cross-validated z below -1.96": 0.6966666666666667
+   }
+  },
+  "predictive, gradual": {
+   "any trial": {
+    "trials": 300,
+    "share of resamples choosing within 0.01 of the same cut-off": [
+     0.1645,
+     0.315,
+     0.6602500000000001
+    ],
+    "size of interaction z, same patients (median)": 1.824686912664338,
+    "interaction z, cross-validated (median)": -0.5848120462314834,
+    "cross-validated z below -1.96": 0.09666666666666666
+   },
+   "only trials with p <= 0.0098 and low is better": {
+    "trials": 300,
+    "share of resamples choosing within 0.01 of the same cut-off": [
+     0.265,
+     0.475,
+     0.7252500000000001
+    ],
+    "size of interaction z, same patients (median)": 2.9766599465413233,
+    "interaction z, cross-validated (median)": -2.1710595545166185,
+    "cross-validated z below -1.96": 0.6333333333333333
+   }
+  }
+ }
+}

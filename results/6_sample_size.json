@@ -1,0 +1,175 @@
+{
+ "simulated_patients_only": true,
+ "experiment": "6_sample_size",
+ "settings": {
+  "truth": {
+   "hr_negative": 1.0,
+   "hr_positive": 0.55,
+   "hr_marker_control": 1.0,
+   "boundary": 0.56,
+   "prevalence": 0.66,
+   "width": 0.0,
+   "control_median": 4.2,
+   "score_spread": 0.35,
+   "cell_spread": 0.3
+  },
+  "design": {
+   "n": 221,
+   "accrual": 12.0,
+   "follow_up": 12.0,
+   "dropout_per_month": 0.01
+  },
+  "trials": 1000,
+  "everyday_assay": {
+   "cells": 300,
+   "gain": 1.0,
+   "gain_sd": 0.15,
+   "offset": 0.0,
+   "offset_sd": 0.015,
+   "bleed": 0.03,
+   "cell_noise": 0.02,
+   "section_sd": 0.12
+  }
+ },
+ "simulated": {
+  "perfect assay": [
+   {
+    "n": 50,
+    "power_everyone": 0.257,
+    "power_positives_only": 0.451,
+    "power_interaction": 0.171,
+    "event_share": 0.8461400000000001
+   },
+   {
+    "n": 75,
+    "power_everyone": 0.356,
+    "power_positives_only": 0.631,
+    "power_interaction": 0.188,
+    "event_share": 0.8452133333333334
+   },
+   {
+    "n": 100,
+    "power_everyone": 0.421,
+    "power_positives_only": 0.74,
+    "power_interaction": 0.249,
+    "event_share": 0.84504
+   },
+   {
+    "n": 150,
+    "power_everyone": 0.612,
+    "power_positives_only": 0.908,
+    "power_interaction": 0.336,
+    "event_share": 0.8453200000000001
+   },
+   {
+    "n": 221,
+    "power_everyone": 0.78,
+    "power_positives_only": 0.983,
+    "power_interaction": 0.467,
+    "event_share": 0.8466742081447964
+   },
+   {
+    "n": 300,
+    "power_everyone": 0.905,
+    "power_positives_only": 0.996,
+    "power_interaction": 0.584,
+    "event_share": 0.8459200000000001
+   },
+   {
+    "n": 400,
+    "power_everyone": 0.966,
+    "power_positives_only": 1.0,
+    "power_interaction": 0.724,
+    "event_share": 0.8441400000000001
+   },
+   {
+    "n": 600,
+    "power_everyone": 0.994,
+    "power_positives_only": 1.0,
+    "power_interaction": 0.869,
+    "event_share": 0.8449500000000001
+   },
+   {
+    "n": 800,
+    "power_everyone": 0.998,
+    "power_positives_only": 1.0,
+    "power_interaction": 0.96,
+    "event_share": 0.8451575
+   }
+  ],
+  "everyday assay error": [
+   {
+    "n": 50,
+    "power_everyone": 0.25,
+    "power_positives_only": 0.398,
+    "power_interaction": 0.114,
+    "event_share": 0.8441400000000001
+   },
+   {
+    "n": 75,
+    "power_everyone": 0.353,
+    "power_positives_only": 0.573,
+    "power_interaction": 0.122,
+    "event_share": 0.8460266666666666
+   },
+   {
+    "n": 100,
+    "power_everyone": 0.433,
+    "power_positives_only": 0.72,
+    "power_interaction": 0.176,
+    "event_share": 0.84441
+   },
+   {
+    "n": 150,
+    "power_everyone": 0.608,
+    "power_positives_only": 0.871,
+    "power_interaction": 0.234,
+    "event_share": 0.8452866666666666
+   },
+   {
+    "n": 221,
+    "power_everyone": 0.768,
+    "power_positives_only": 0.957,
+    "power_interaction": 0.325,
+    "event_share": 0.8447692307692309
+   },
+   {
+    "n": 300,
+    "power_everyone": 0.886,
+    "power_positives_only": 0.989,
+    "power_interaction": 0.427,
+    "event_share": 0.84577
+   },
+   {
+    "n": 400,
+    "power_everyone": 0.956,
+    "power_positives_only": 0.999,
+    "power_interaction": 0.529,
+    "event_share": 0.8451
+   },
+   {
+    "n": 600,
+    "power_everyone": 0.998,
+    "power_positives_only": 0.999,
+    "power_interaction": 0.683,
+    "event_share": 0.8449816666666666
+   },
+   {
+    "n": 800,
+    "power_everyone": 1.0,
+    "power_positives_only": 1.0,
+    "power_interaction": 0.799,
+    "event_share": 0.84509125
+   }
+  ]
+ },
+ "formula": {
+  "events, positives only, HR 0.55": 88,
+  "patients, positives only": 108,
+  "patients screened to find them": 163,
+  "events, interaction, ratio 0.55": 382,
+  "patients, interaction": 452,
+  "share of events in positives": 0.6401083001631054,
+  "power of positives-only trial with n=100": 0.7722886736278087
+ }
+}
